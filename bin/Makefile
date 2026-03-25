@@ -1,6 +1,6 @@
 ##### LIBRARIES CONFIGURATION #####
 
-SYSTEMC := libs/systemc-2.3.1
+SYSTEMC := $(HOME)/Documents/prog/systemc-2.3.3
 YAML    := libs/yaml-cpp
 
 
