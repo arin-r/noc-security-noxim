@@ -55,12 +55,35 @@ void Router::rxProcess()
 
 		if (!buffer[i][vc].IsFull()) 
 		{
+		    static std::map<int, std::map<int, std::map<int, bool> > > drop_state;
+		    bool drop_flit = false;
 
-		    // Store the incoming flit in the circular buffer
-		    buffer[i][vc].Push(received_flit);
-		    LOG << " Flit " << received_flit << " collected from Input[" << i << "][" << vc <<"]" << endl;
+		    if (local_id == 5) {
+			if (received_flit.flit_type == FLIT_TYPE_HEAD) {
+			    int rand_num = rand() % 100;
+			    if (rand_num < 10) {
+				drop_state[local_id][i][vc] = true;
+			    } else {
+				drop_state[local_id][i][vc] = false;
+			    }
+			}
 
-		    power.bufferRouterPush();
+			if (drop_state[local_id][i][vc]) {
+			    drop_flit = true;
+			    LOG << " [ATTACK] Flit " << received_flit << " DROPPED at Node 5!" << endl;
+			    if (received_flit.flit_type == FLIT_TYPE_TAIL) {
+				drop_state[local_id][i][vc] = false;
+			    }
+			}
+		    }
+
+		    if (!drop_flit) {
+			// Store the incoming flit in the circular buffer
+			buffer[i][vc].Push(received_flit);
+			LOG << " Flit " << received_flit << " collected from Input[" << i << "][" << vc <<"]" << endl;
+
+			power.bufferRouterPush();
+		    }
 
 		    // Negate the old value for Alternating Bit Protocol (ABP)
 		    //LOG<<"INVERTING CL FROM "<< current_level_rx[i]<< " TO "<<  1 - current_level_rx[i]<<endl;
