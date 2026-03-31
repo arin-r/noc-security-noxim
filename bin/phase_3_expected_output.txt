@@ -1,0 +1,29 @@
+
+        SystemC 2.3.3-Accellera --- Mar 25 2026 14:52:18
+        Copyright (c) 1996-2018 by all Contributors,
+        ALL RIGHTS RESERVED
+	--------------------------------------------
+		Noxim - the NoC Simulator
+		(C) University of Catania
+	--------------------------------------------
+Catania V., Mineo A., Monteleone S., Palesi M., and Patti D. (2016) Cycle-Accurate Network on Chip Simulation with Noxim. ACM Trans. Model. Comput. Simul. 27, 1, Article 4 (August 2016), 25 pages. DOI: https://doi.org/10.1145/2953878
+
+
+Loading configuration from file "phase_3_bhr_config.yaml"... Done
+Loading power configurations from file "power.yaml"... Done
+Reset for 1000 cycles...  done! 
+ Now running for 10000 cycles...
+Oracle Alarm: Threat detected at cycle 1382 ns! Total drops exceeded 50.
+Noxim simulation completed. (11000 cycles executed)
+
+% Total received packets: 3450
+% Total received flits: 27590
+% Received/Ideal flits Ratio: 0.957986
+% Average wireless utilization: 0
+% Global average delay (cycles): 292.697
+% Max delay (cycles): 1495
+% Network throughput (flits/cycle): 3.06556
+% Average IP throughput (flits/cycle/IP): 0.191597
+% Total energy (J): 5.99929e-06
+% 	Dynamic energy (J): 3.8964e-07
+% 	Static energy (J): 5.60965e-06
