@@ -72,6 +72,8 @@ struct RouteData {
     int dst_id;
     int dir_in;			// direction from which the packet comes from
     int vc_id;
+    int phase = 0;
+    int bypass_route = -1;
 };
 
 struct ChannelStatus {
@@ -127,6 +129,9 @@ struct Flit {
     double timestamp;		// Unix timestamp at packet generation
     int hop_no;			// Current number of hops from source to destination
     bool use_low_voltage_path;
+
+    int phase = 0;
+    int bypass_route = -1;
 
     int hub_relay_node;
 

@@ -42,6 +42,7 @@ class Buffer {
     Flit Pop();		// Pop a flit
 
     Flit Front() const;	// Return a copy of the first flit in the buffer
+    Flit& FrontRef();     // Return a reference to the front flit
 
     unsigned int Size() const;
 
