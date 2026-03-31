@@ -71,6 +71,13 @@ void Router::rxProcess()
 			if (drop_state[local_id][i][vc]) {
 			    drop_flit = true;
 			    LOG << " [ATTACK] Flit " << received_flit << " DROPPED at Node 5!" << endl;
+			    
+			    GlobalParams::total_drops++;
+			    if (GlobalParams::total_drops > 50 && !GlobalParams::threat_detected) {
+				GlobalParams::threat_detected = true;
+				cout << "Oracle Alarm: Threat detected at cycle " << sc_time_stamp() << "! Total drops exceeded 50." << endl;
+			    }
+
 			    if (received_flit.flit_type == FLIT_TYPE_TAIL) {
 				drop_state[local_id][i][vc] = false;
 			    }

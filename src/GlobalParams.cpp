@@ -61,3 +61,6 @@ PowerConfig GlobalParams::power_configuration;
 // out of yaml configuration
 bool GlobalParams::ascii_monitor;
 int GlobalParams::channel_selection;
+
+int GlobalParams::total_drops = 0;
+bool GlobalParams::threat_detected = false;

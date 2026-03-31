@@ -187,6 +187,9 @@ struct GlobalParams {
     // out of yaml configuration
     static bool ascii_monitor;
     static int channel_selection;
+    
+    static int total_drops;
+    static bool threat_detected;
 };
 
 #endif
