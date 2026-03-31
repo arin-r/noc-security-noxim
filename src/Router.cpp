@@ -120,6 +120,9 @@ void Router::rxProcess()
     }
 }
 
+static std::map<int, std::map<int, std::map<int, int> > > current_phase;
+static std::map<int, std::map<int, std::map<int, int> > > current_bypass;
+
 void Router::txProcess()
 {
 
@@ -162,6 +165,8 @@ void Router::txProcess()
 		      route_data.dst_id = flit.dst_id;
 		      route_data.dir_in = i;
 		      route_data.vc_id = flit.vc_id;
+		      route_data.phase = flit.phase;
+		      route_data.bypass_route = flit.bypass_route;
 
 		      // TODO: see PER POSTERI (adaptive routing should not recompute route if already reserved)
 		      int o = route(route_data);
@@ -178,6 +183,7 @@ void Router::txProcess()
 		      TReservation r;
 		      r.input = i;
 		      r.vc = vc;
+		      r.out_vc = buffer[i][vc].Front().phase;
 
 		      LOG << " checking availability of Output[" << o << "] for Input[" << i << "][" << vc << "] flit " << flit << endl;
 
@@ -228,12 +234,21 @@ void Router::txProcess()
 	      {
 		  // power contribution already computed in 1st phase
 		  Flit flit = buffer[i][vc].Front();
-		  //LOG<< "*****TX***Direction= "<<i<< "************"<<endl;
-		  //LOG<<"_cl_tx="<<current_level_tx[o]<<"req_tx="<<req_tx[o].read()<<" _ack= "<<ack_tx[o].read()<< endl;
 		  
+		  if (flit.flit_type == FLIT_TYPE_HEAD) {
+		      current_phase[local_id][i][vc] = flit.phase;
+		      current_bypass[local_id][i][vc] = flit.bypass_route;
+		  } else {
+		      flit.phase = current_phase[local_id][i][vc];
+		      flit.bypass_route = current_bypass[local_id][i][vc];
+		  }
+
+		  int out_vc = flit.phase; // STRICT VC SEGREGATION
+
 		  if ( (current_level_tx[o] == ack_tx[o].read()) &&
-		       (buffer_full_status_tx[o].read().mask[vc] == false) ) 
+		       (buffer_full_status_tx[o].read().mask[out_vc] == false) ) 
 		  {
+		      flit.vc_id = out_vc; // ENFORCE NEW VC
 		      //if (GlobalParams::verbose_mode > VERBOSE_OFF) 
 		      LOG << "Input[" << i << "][" << vc << "] forwarded to Output[" << o << "], flit: " << flit << endl;
 
@@ -687,4 +702,7 @@ bool Router::connectedHubs(int src_hub, int dst_hub) {
         return false;
     else
         return true;
+}
+Flit& Router::getBufferFrontRef(int dir, int vc) {
+    return buffer[dir][vc].FrontRef();
 }

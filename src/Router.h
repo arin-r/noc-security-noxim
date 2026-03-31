@@ -78,6 +78,7 @@ SC_MODULE(Router)
     void process();
     void rxProcess();		// The receiving process
     void txProcess();		// The transmitting process
+    Flit& getBufferFrontRef(int dir, int vc);
     void perCycleUpdate();
     void configure(const int _id, const double _warm_up_time,
 		   const unsigned int _max_buffer_size,
