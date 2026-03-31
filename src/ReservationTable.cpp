@@ -79,7 +79,7 @@ int ReservationTable::checkReservation(const TReservation r, const int port_out)
 
 	// the same VC for that output has been reserved by another input
 	if (rtable[port_out].reservations[i].input != r.input &&
-	    rtable[port_out].reservations[i].vc == r.vc)
+	    rtable[port_out].reservations[i].out_vc == r.out_vc)
 	    return RT_OUTVC_BUSY;
     }
     return RT_AVAILABLE;

@@ -22,6 +22,7 @@ struct TReservation
 {
     int input;
     int vc;
+    int out_vc = 0;
     inline bool operator ==(const TReservation & r) const
     {
 	return (r.input==input && r.vc == vc);
